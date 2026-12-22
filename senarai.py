@@ -47,3 +47,18 @@ class SenaraiBerantai:
             saat_ini = saat_ini.berikutnya
             posisi += 1
         return -1
+
+    def hapus(self, nilai):
+        saat_ini = self.kepala
+        sebelumnya = None
+        while saat_ini is not None:
+            if saat_ini.data == nilai:
+                if sebelumnya is None:
+                    self.kepala = saat_ini.berikutnya
+                else:
+                    sebelumnya.berikutnya = saat_ini.berikutnya
+                self._ukuran -= 1
+                return True
+            sebelumnya = saat_ini
+            saat_ini = saat_ini.berikutnya
+        return False
