@@ -27,3 +27,23 @@ class SenaraiBerantai:
             saat_ini = saat_ini.berikutnya
         bagian.append("None")
         return " -> ".join(bagian)
+    def sisip_akhir(self, data):
+        baru = Simpul(data)
+        if self.kepala is None:
+            self.kepala = baru
+        else:
+            saat_ini = self.kepala
+            while saat_ini.berikutnya is not None:
+                saat_ini = saat_ini.berikutnya
+            saat_ini.berikutnya = baru
+        self._ukuran += 1
+
+    def cari(self, nilai):
+        saat_ini = self.kepala
+        posisi = 0
+        while saat_ini is not None:
+            if saat_ini.data == nilai:
+                return posisi
+            saat_ini = saat_ini.berikutnya
+            posisi += 1
+        return -1
